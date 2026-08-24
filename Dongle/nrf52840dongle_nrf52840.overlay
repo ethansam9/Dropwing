@@ -1,0 +1,40 @@
+/ {
+	leds {
+		compatible = "gpio-leds";
+
+		led0: led0 {
+		    gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+		    label = "led0";
+		};
+
+		led1: led1 {
+		    gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
+		    label = "led1";
+		};
+
+		led2: led2 {
+		    gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+		    label = "led2";
+		};
+
+		led3: led3 {
+		    gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
+		    label = "led3";
+		};
+	};
+
+	aliases {
+	    	led0 = &led0;
+		led1 = &led1;
+		led2 = &led2;
+		led3 = &led3;
+	};
+
+	hid_dev_0: hid_dev_0 {
+		compatible = "zephyr,hid-device";
+		label = "HID0";
+		protocol-code = "none";
+		in-polling-period-us = <1000>;
+		in-report-size = <64>;
+	};
+};
